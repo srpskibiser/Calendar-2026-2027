@@ -60,7 +60,7 @@
   }
   main { max-width: 640px; margin: 0 auto; padding: 28px 20px 48px; }
   .lead { font-size: 16.5px; line-height: 1.5; margin: 0 0 22px; }
-  label, legend {
+  .field-label, legend {
     display: block;
     font-size: 12px;
     font-weight: 700;
@@ -106,6 +106,14 @@
     accent-color: var(--oxblood);
     flex-shrink: 0;
   }
+  .day { margin: 0 0 12px; }
+  .day-name {
+    font-weight: 700;
+    font-size: 15.5px;
+    line-height: 1.35;
+    margin: 0 0 4px;
+  }
+  .day .date-option { margin-left: 28px; }
   button {
     font-family: inherit;
     font-weight: 700;
@@ -129,9 +137,9 @@
   <h1>Senior Ensemble Practice Availability, January 2027</h1>
 </header>
 <main>
-  <p class="lead">Marija Jankovic is here January 6-27, 2027, and Nikola Ilic is here January 6-20, 2027. Check every date you can attend: practices are in the evening, except Sundays and Monday, January 18 (MLK Day), which are all day.</p>
+  <p class="lead">Marija Jankovic is here January 6-27, 2027, and Nikola Ilic is here January 6-20, 2027. Sundays and Monday, January 18 (MLK Day) have a morning/afternoon option and an evening option, and the other dates are evening.</p>
   <form id="survey" novalidate>
-    <label for="fullName">Full name</label>
+    <label class="field-label" for="fullName">Full name</label>
     <input id="fullName" name="fullName" type="text" autocomplete="name" required aria-required="true">
 
     <fieldset>
@@ -140,12 +148,24 @@
       <div class="group" data-group="Marija and Nikola">
         <div class="group-label">Marija and Nikola</div>
         <label class="date-option"><input type="checkbox" name="dates"><span>Friday, January 8, evening</span></label>
-        <label class="date-option"><input type="checkbox" name="dates"><span>Sunday, January 10, all day</span></label>
+        <div class="day">
+          <div class="day-name">Sunday, January 10</div>
+          <label class="date-option"><input type="checkbox" name="dates"><span>Morning/afternoon</span></label>
+          <label class="date-option"><input type="checkbox" name="dates"><span>Evening</span></label>
+        </div>
         <label class="date-option"><input type="checkbox" name="dates"><span>Monday, January 11, evening</span></label>
         <label class="date-option"><input type="checkbox" name="dates"><span>Tuesday, January 12, evening</span></label>
         <label class="date-option"><input type="checkbox" name="dates"><span>Wednesday, January 13, evening</span></label>
-        <label class="date-option"><input type="checkbox" name="dates"><span>Sunday, January 17, all day</span></label>
-        <label class="date-option"><input type="checkbox" name="dates"><span>Monday, January 18, all day, MLK Day</span></label>
+        <div class="day">
+          <div class="day-name">Sunday, January 17</div>
+          <label class="date-option"><input type="checkbox" name="dates"><span>Morning/afternoon</span></label>
+          <label class="date-option"><input type="checkbox" name="dates"><span>Evening</span></label>
+        </div>
+        <div class="day">
+          <div class="day-name">Monday, January 18, MLK Day</div>
+          <label class="date-option"><input type="checkbox" name="dates"><span>Morning/afternoon</span></label>
+          <label class="date-option"><input type="checkbox" name="dates"><span>Evening</span></label>
+        </div>
         <label class="date-option"><input type="checkbox" name="dates"><span>Tuesday, January 19, evening</span></label>
       </div>
 
@@ -154,7 +174,11 @@
         <label class="date-option"><input type="checkbox" name="dates"><span>Thursday, January 21, evening</span></label>
         <label class="date-option"><input type="checkbox" name="dates"><span>Friday, January 22, evening</span></label>
         <label class="date-option"><input type="checkbox" name="dates"><span>Saturday, January 23, evening</span></label>
-        <label class="date-option"><input type="checkbox" name="dates"><span>Sunday, January 24, all day, Church Slava, date to be confirmed</span></label>
+        <div class="day">
+          <div class="day-name">Sunday, January 24, Church Slava, date to be confirmed</div>
+          <label class="date-option"><input type="checkbox" name="dates"><span>Morning/afternoon</span></label>
+          <label class="date-option"><input type="checkbox" name="dates"><span>Evening</span></label>
+        </div>
         <label class="date-option"><input type="checkbox" name="dates"><span>Monday, January 25, evening</span></label>
         <label class="date-option"><input type="checkbox" name="dates"><span>Tuesday, January 26, evening</span></label>
       </div>
