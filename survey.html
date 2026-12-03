@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Ensemble Practice Availability, January 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Spectral+SC:wght@600&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oxblood: #7A2530;
+    --oxblood-dark: #5C1B24;
+    --gold: #B8912F;
+    --gold-light: #E4C879;
+    --cream: #F4EBD6;
+    --parchment: #FBF6EA;
+    --ink: #2B211B;
+    --line: #E0D3AE;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Karla', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: linear-gradient(180deg, var(--oxblood) 0%, var(--oxblood-dark) 100%);
+    color: var(--parchment);
+    padding: 36px 24px 26px;
+    text-align: center;
+    position: relative;
+  }
+  header::before, header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 10px;
+    background-image: repeating-linear-gradient(135deg, var(--gold) 0 6px, transparent 6px 12px);
+    opacity: 0.85;
+  }
+  header::before { top: 0; }
+  header::after { bottom: 0; }
+  .eyebrow {
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  h1 {
+    font-family: 'Spectral SC', serif;
+    font-weight: 600;
+    font-size: clamp(24px, 4.5vw, 34px);
+    line-height: 1.2;
+    margin: 0 auto;
+    max-width: 16em;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 20px 48px; }
+  .lead { font-size: 16.5px; line-height: 1.5; margin: 0 0 22px; }
+  label, legend {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin: 0 0 6px;
+  }
+  fieldset { border: 0; margin: 22px 0 0; padding: 0; }
+  input[type=text] {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input[type=text]:focus-visible, .date-option:focus-within {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .group-label {
+    font-family: 'Spectral', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--oxblood);
+    margin: 18px 0 8px;
+  }
+  .date-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+  .date-option input {
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: var(--oxblood);
+    flex-shrink: 0;
+  }
+  button {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 20px;
+    border: 1.5px solid var(--oxblood);
+    background: var(--oxblood);
+    color: var(--parchment);
+    padding: 11px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover { background: var(--oxblood-dark); }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .status { min-height: 1.2em; margin: 12px 0 0; font-size: 14.5px; color: var(--oxblood-dark); }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Folklorni Ansambl Srpski Biser</div>
+  <h1>Senior Ensemble Practice Availability, January 2027</h1>
+</header>
+<main>
+  <p class="lead">Marija Jankovic is here January 6-27, 2027, and Nikola Ilic is here January 6-20, 2027. Check every date you can attend: practices are in the evening, except Sundays and Monday, January 18 (MLK Day), which are all day.</p>
+  <form id="survey" novalidate>
+    <label for="fullName">Full name</label>
+    <input id="fullName" name="fullName" type="text" autocomplete="name" required aria-required="true">
+
+    <fieldset>
+      <legend>Which dates can you attend?</legend>
+
+      <div class="group" data-group="Marija and Nikola">
+        <div class="group-label">Marija and Nikola</div>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Friday, January 8, evening</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Sunday, January 10, all day</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Monday, January 11, evening</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Tuesday, January 12, evening</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Wednesday, January 13, evening</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Sunday, January 17, all day</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Monday, January 18, all day, MLK Day</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Tuesday, January 19, evening</span></label>
+      </div>
+
+      <div class="group" data-group="Marija only">
+        <div class="group-label">Marija only</div>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Thursday, January 21, evening</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Friday, January 22, evening</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Saturday, January 23, evening</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Sunday, January 24, all day, Church Slava, date to be confirmed</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Monday, January 25, evening</span></label>
+        <label class="date-option"><input type="checkbox" name="dates"><span>Tuesday, January 26, evening</span></label>
+      </div>
+    </fieldset>
+
+    <button type="submit">Submit</button>
+    <p class="status" id="status" role="alert"></p>
+  </form>
+</main>
+<script>
+const form = document.getElementById('survey');
+const statusEl = document.getElementById('status');
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = document.getElementById('fullName').value.replace(/\s+/g, ' ').trim();
+  const checked = form.querySelectorAll('input[name="dates"]:checked').length;
+  const errors = [];
+  if (!name) errors.push('Enter your full name.');
+  if (!checked) errors.push('Check at least one date you can attend.');
+  if (errors.length) {
+    statusEl.textContent = errors.join(' ');
+    if (!name) document.getElementById('fullName').focus();
+    return;
+  }
+  statusEl.textContent = 'This page does not store responses.';
+});
+</script>
+</body>
+</html>
